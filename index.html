@@ -1,0 +1,32 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gatewise – Flug-Tracker</title><meta name="theme-color" content="#f6c700">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#14202e;--mute:#5a6878;--sign:#f6c700;--ok:#13804a;--late:#c2341d;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1622;--card:#1a2534;--ink:#eef2f7;--mute:#9aa9bb;--ok:#46c886;--late:#ff7b63}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 'Barlow Semi Condensed',system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:560px;margin:auto;padding:16px}
+h1{margin:8px 0 16px;font-size:30px}
+input,button{font:inherit;padding:10px 12px;border-radius:6px;border:1px solid var(--mute);background:var(--card);color:var(--ink);min-width:0}
+button{cursor:pointer;font-weight:600}.go{background:var(--sign);color:#14202e;border-color:var(--sign)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row input{flex:1}
+article{background:var(--card);border-radius:10px;margin:14px 0;overflow:hidden}
+header{background:var(--sign);color:#14202e;padding:8px 14px;display:flex;justify-content:space-between;font-weight:700}
+.in{padding:12px 14px}.route{display:flex;justify-content:space-between;gap:8px}
+.route b{font-size:44px;line-height:1;display:block}.route div:last-child{text-align:right}
+.bar{position:relative;height:4px;background:var(--mute);margin:18px 10px}
+.bar i{position:absolute;top:-13px;font-style:normal;font-size:22px;transform:translateX(-50%)}
+.mute{color:var(--mute)}.late{color:var(--late)}.ok{color:var(--ok)}s{opacity:.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stats b{display:block;font-size:26px}
+</style></head><body><main>
+<h1>Gatewise</h1>
+<div class="row"><input id="no" placeholder="Flugnummer, z. B. LH400" aria-label="Flugnummer"><input id="day" type="date" aria-label="Datum"><button class="go" id="add">Flug hinzufügen</button></div>
+<p id="msg" role="status" class="mute"></p>
+<section id="list"></section>
+<h2>Dein Flugbuch</h2><div class="stats" id="stats"></div>
+<h2>Einstellungen</h2>
+<div class="row"><input id="key" type="password" placeholder="RapidAPI-Schlüssel (AeroDataBox)" aria-label="API-Schlüssel"><button id="save">Schlüssel speichern</button></div>
+<div class="row"><button id="notify">Hinweise einschalten</button><button id="demo">Beispielflug</button><button id="exp">Flugbuch exportieren</button></div>
+</main><script src="app.js"></script></body></html>
